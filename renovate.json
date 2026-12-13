@@ -8,6 +8,11 @@
       "description": "Merge minor, patch, pin and digest updates once CI is green; majors wait for a maintainer.",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "automerge": true
+    },
+    {
+      "description": "Maven Central rate-limits Mend's shared runners (HTTP 429), and one failed lookup stops every update branch; Google's mirror serves the same files.",
+      "matchDatasources": ["maven"],
+      "registryUrls": ["https://maven-central.storage-download.googleapis.com/maven2/"]
     }
   ]
 }
