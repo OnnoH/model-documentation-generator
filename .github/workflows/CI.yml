@@ -29,7 +29,7 @@ jobs:
     - name: Set up Node.js
       uses: actions/setup-node@v7
       with:
-        node-version: 24
+        node-version: 26
     # Unpinned on purpose: validating against the current Renovate is what
     # catches an option this repository uses being renamed or dropped.
     - name: AC-6 renovate-config-validator accepts renovate.json
