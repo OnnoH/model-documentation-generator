@@ -169,6 +169,17 @@ exist, the bundled templates are used and a message is written to stderr.
 - Main class: `nl.onnoh.mdg.GenerateDocumentation`.
 - Logging: SLF4J Simple; set `-Dorg.slf4j.simpleLogger.defaultLogLevel=debug` to see verbose logs when running.
 
+### Mutation testing
+CI runs [PIT](https://pitest.org): it makes small changes to the compiled code and checks that a test fails for each one.
+The build fails when the share of caught changes drops below `mutationThreshold` in `pom.xml`.
+Raise that number when the tests get better; don't lower it to get a change through.
+
+```
+mvn test-compile org.pitest:pitest-maven:mutationCoverage
+```
+
+The report is `target/pit-reports/index.html`, and in CI the artifact `pit-report`.
+
 ## License
 This project is licensed under the MIT License - see the LICENSE file for details.
 

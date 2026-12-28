@@ -16,6 +16,32 @@ jobs:
     - name: Build and test
       run: mvn -B verify
 
+  # PIT changes the compiled code in small ways (mutants) and runs the tests against each change.
+  # A mutant no test notices survives. The job fails when the share of killed mutants drops below
+  # mutationThreshold in pom.xml; the report in the artifact shows every survivor by source line.
+  mutation:
+    name: Mutation testing (PIT)
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Set up JDK 25
+      uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: 25
+        cache: maven
+    - name: Mutation score is at or above the floor
+      run: mvn -B test-compile org.pitest:pitest-maven:mutationCoverage
+    - name: Keep the report
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: pit-report
+        path: target/pit-reports
+        if-no-files-found: warn
+
   # ONN-627 AC-6: Renovate's own validator reads renovate.json. It needs Node,
   # not the JVM, so it is a job of its own; the Maven tests in
   # src/test/java/nl/onnoh/mdg/renovate check what the file has to say.
